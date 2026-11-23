@@ -1,73 +1,39 @@
-# React + TypeScript + Vite
+# Ahmed Ali — Portfolio (v2)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio + blog. React 19, Vite, GSAP (built on the "Home 5" personal-brand layout of the Klarus AI template).
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # outputs dist/: regenerates sitemap, then pre-renders every page to static HTML
+npm run preview    # serve the production build locally
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Deploy `dist/` to Vercel or Netlify — `vercel.json` already rewrites all routes to `index.html`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Where to edit things
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+| What | File |
+|---|---|
+| Name, bio, email, socials, stats, skills, experience, certificates | `src/data/site.ts` |
+| Client reviews (Upwork) | `REVIEWS` / `UPWORK` in `src/data/site.ts` |
+| Case studies (projects) | `PROJECTS` in `src/data/site.ts` — each one gets a page at `/work/<slug>` |
+| **Your domain** (canonical URLs, sitemap, social cards) | `SITE_URL` at the top of `src/data/site.ts` |
+| Blog posts | `src/content/posts/*.md` — see `_TEMPLATE.md.txt` there |
+| Project screenshots / headshot | `public/work/` |
+| Custom colours, graphics styling | `public/assets/css/ahmed.css` (accent colour = `--aa-accent`) |
+| Custom SVG graphics (workflow diagram, voice wave, blog covers, logo) | `src/shared/graphics/Graphics.tsx` |
+| Home page sections | `src/shared/sections/index-5/` |
+| Case study / blog / contact pages | `src/pages/InnerPages.tsx` |
+| Social share image | `public/og-image.jpg` (1200×630) |
+
+## Writing a blog post
+
+1. Copy `src/content/posts/_TEMPLATE.md.txt` to `src/content/posts/your-post-slug.md`.
+2. Fill in the frontmatter (title, description, date, category, tags) and write Markdown.
+3. No cover image? One is generated automatically from the title.
+4. `draft: true` hides it. Build/deploy and it's live at `/blog/your-post-slug` and in the sitemap.
+
+See `CONTENT_AND_SEO_PLAN.md` for what to write and what to change next.

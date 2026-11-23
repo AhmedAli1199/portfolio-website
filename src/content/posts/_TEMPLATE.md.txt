@@ -1,0 +1,28 @@
+HOW TO PUBLISH A NEW BLOG POST
+==============================
+1. Copy this file into the same folder and rename it to your URL slug, ending in .md
+   e.g.  n8n-vs-make-for-crm-automation.md   ->   yoursite.com/blog/n8n-vs-make-for-crm-automation
+2. Fill in the frontmatter between the --- lines, write the post in Markdown below it.
+3. Optional: put a cover image in /public/blog/ and set  cover: /blog/your-image.webp
+   (if you leave cover out, a unique cover graphic is generated automatically).
+4. Set  draft: true  to hide a post while you're still writing it.
+5. Run `npm run build` — the post, its page and the sitemap entry are created automatically.
+
+---
+title: Your headline with the main keyword in it
+description: One or two sentences (~150 characters). This shows in Google results.
+date: 2026-12-01
+category: Automation
+tags: n8n, make.com, crm
+draft: false
+---
+
+Intro paragraph — state the problem in the reader's words.
+
+## A section heading
+
+Body text. Use **bold**, [links](/work), lists, and code:
+
+```js
+const example = true;
+```
