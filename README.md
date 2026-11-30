@@ -21,6 +21,8 @@ Deploy `dist/` to Vercel or Netlify — `vercel.json` already rewrites all route
 | Client reviews (Upwork) | `REVIEWS` / `UPWORK` in `src/data/site.ts` |
 | Case studies (projects) | `PROJECTS` in `src/data/site.ts` — each one gets a page at `/work/<slug>` |
 | **Your domain** (canonical URLs, sitemap, social cards) | `SITE_URL` at the top of `src/data/site.ts` |
+| Lab demos (text) | `src/lab/demos.ts`; scenes in `src/lab/*/`; gait map: `scripts/lab/train-gaits.ts` |
+| Research page (text) | `src/data/research.ts` |
 | Blog posts | `src/content/posts/*.md` — see `_TEMPLATE.md.txt` there |
 | Project screenshots / headshot | `public/work/` |
 | Custom colours, graphics styling | `public/assets/css/ahmed.css` (accent colour = `--aa-accent`) |

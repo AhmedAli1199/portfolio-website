@@ -89,7 +89,7 @@ function SocialGrid({ research }: { research: boolean }) {
 
 export default function SideBar({ open, hamburgerOpen, onClose }: SideBarProps) {
   const isAnyOpen = open || hamburgerOpen;
-  const onResearch = useLocation().pathname.startsWith("/research");
+  const onResearch = /^\/(research|lab)/.test(useLocation().pathname);
 
   return (
     <OffcanvasMenuMount>

@@ -23,12 +23,14 @@
     "simple-icons": "^16.38.1",
     "split-text": "^1.0.0",
     "swiper": "^11.2.5",
+    "three": "^0.187.0",
     "wowjs": "^1.1.3"
   },
   "devDependencies": {
     "@eslint/js": "^9.27.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^4.4.1",
     "eslint": "^9.27.0",
     "eslint-plugin-react-hooks": "^5.2.0",

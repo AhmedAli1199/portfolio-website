@@ -9,6 +9,7 @@ import Section6 from "@/shared/sections/index-5/Section6";
 import Section7 from "@/shared/sections/index-5/Section7";
 import Section8 from "@/shared/sections/index-5/Section8";
 import SectionReviews from "@/shared/sections/index-5/SectionReviews";
+import { LabTeaser } from "@/pages/LabPages";
 import CtaBand from "@/shared/sections/CtaBand";
 
 export default function HomePage() {
@@ -30,6 +31,7 @@ export default function HomePage() {
       <Section6 />
       <SectionReviews />
       <Section7 />
+      <LabTeaser />
       <Section8 />
       <CtaBand />
     </>

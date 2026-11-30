@@ -8,6 +8,7 @@ const MENU_LINKS: Item[] = [
   { to: "/work", label: "Case Studies" },
   { to: "/#experience", label: "Experience" },
   { to: "/research", label: "Research" },
+  { to: "/lab", label: "Lab" },
   { to: "/blog", label: "Blog" },
   { to: "/contact", label: "Contact" },
 ];

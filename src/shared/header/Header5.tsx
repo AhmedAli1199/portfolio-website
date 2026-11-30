@@ -5,7 +5,7 @@ import ThemeToggle from "@/shared/ThemeToggle";
 import { PROFILE } from "@/data/site";
 export default function Header5() {
     // The research page is academic, so it swaps the client booking button for a plain email link.
-    const onResearch = useLocation().pathname.startsWith("/research");
+    const onResearch = /^\/(research|lab)/.test(useLocation().pathname);
     return (
         <>
             <header>

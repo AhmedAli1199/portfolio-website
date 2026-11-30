@@ -8,6 +8,7 @@ import SlangDecoder from "@/shared/research/SlangDecoder";
 import { AttentionGraphic, LoopGraphic, TreeGraphic } from "@/shared/research/InterestGraphics";
 import { prefersReduced, useInView } from "@/shared/research/useInView";
 import { EDUCATION, EMONORM, HERO_TOPICS, INTERESTS, RESEARCH, R_PROJECTS, R_SKILLS, SECTIONS } from "@/data/research";
+import { LabTeaser } from "@/pages/LabPages";
 import { PROFILE, SITE_URL } from "@/data/site";
 
 const GRAPHICS = { nlp: AttentionGraphic, rl: LoopGraphic, sdm: TreeGraphic };
@@ -411,6 +412,7 @@ export default function ResearchPage() {
         <Hero />
         <Interests />
         <Playground />
+        <LabTeaser />
         <Experience />
         <Projects />
         <Skills />

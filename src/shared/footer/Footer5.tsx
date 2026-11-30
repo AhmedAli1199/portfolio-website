@@ -5,6 +5,7 @@ const LINKS_1 = [
   { label: "Home", href: "/" },
   { label: "Case Studies", href: "/work" },
   { label: "Research", href: "/research" },
+  { label: "Lab", href: "/lab" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
@@ -22,7 +23,7 @@ const RESEARCH_TAGS = ["[ LLM agents ]", "[ Reinforcement learning ]", "[ Sequen
 
 export default function Footer5() {
   // The research page keeps client-facing links and booking out of the footer.
-  const onResearch = useLocation().pathname.startsWith("/research");
+  const onResearch = /^\/(research|lab)/.test(useLocation().pathname);
   const links2 = onResearch ? LINKS_2.slice(0, 2) : LINKS_2;
   const tags = onResearch ? RESEARCH_TAGS : TAGS;
   return (

@@ -21,11 +21,16 @@ const posts = fs
   })
   .filter(Boolean);
 
+const lab = fs.readFileSync(path.join(root, "src/lab/demos.ts"), "utf8");
+const labSlugs = [...lab.matchAll(/^    slug: "([^"]+)"/gm)].map((m) => m[1]);
+
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
   { loc: "/", priority: "1.0" },
   { loc: "/work", priority: "0.9" },
   { loc: "/research", priority: "0.9" },
+  { loc: "/lab", priority: "0.9" },
+  ...labSlugs.map((s) => ({ loc: `/lab/${s}`, priority: "0.9" })),
   { loc: "/blog", priority: "0.8" },
   { loc: "/contact", priority: "0.7" },
   ...projectSlugs.map((s) => ({ loc: `/work/${s}`, priority: "0.8" })),
