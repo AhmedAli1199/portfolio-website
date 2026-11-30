@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { OffcanvasMenuMount } from "@/shared/mobile-menu/MobileMenuCloneContext";
 import { Monogram } from "@/shared/graphics/Graphics";
 import { PROFILE } from "@/data/site";
@@ -57,10 +57,10 @@ const socialLinks = [
   },
 ] satisfies { label: string; href: string; ariaLabel: string; path: string; viewBox?: string; h?: number }[];
 
-function SocialGrid() {
+function SocialGrid({ research }: { research: boolean }) {
   return (
     <ul className="at-offcanvas-social__grid">
-      {socialLinks.map((item) => (
+      {socialLinks.filter((s) => !research || s.label !== "Upwork").map((item) => (
         <li key={item.label}>
           <a
             href={item.href}
@@ -89,6 +89,7 @@ function SocialGrid() {
 
 export default function SideBar({ open, hamburgerOpen, onClose }: SideBarProps) {
   const isAnyOpen = open || hamburgerOpen;
+  const onResearch = useLocation().pathname.startsWith("/research");
 
   return (
     <OffcanvasMenuMount>
@@ -123,7 +124,9 @@ export default function SideBar({ open, hamburgerOpen, onClose }: SideBarProps) 
           <div className="at-offcanvas-content d-none d-xl-block">
             <h3 className="at-offcanvas-title">Hey there!</h3>
             <p className="fz-font-lg">
-              I build AI voice agents, n8n workflows and data pipelines that take repetitive work off your team&apos;s plate.
+              {onResearch
+                ? "I'm interested in how LLM agents decide when to act, when to wait and when to escalate."
+                : "I build AI voice agents, n8n workflows and data pipelines that take repetitive work off your team's plate."}
             </p>
           </div>
 
@@ -159,7 +162,7 @@ export default function SideBar({ open, hamburgerOpen, onClose }: SideBarProps) 
 
           <div className="at-offcanvas-social">
             <h3 className="at-offcanvas-title sm">Find me</h3>
-            <SocialGrid />
+            <SocialGrid research={onResearch} />
           </div>
         </div>
       </div>
@@ -183,7 +186,7 @@ export default function SideBar({ open, hamburgerOpen, onClose }: SideBarProps) 
             </div>
 
             <div className="at-offcanvas-social">
-              <SocialGrid />
+              <SocialGrid research={onResearch} />
             </div>
 
             <span

@@ -1,9 +1,11 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import MainMenu from "@/shared/MainMenu";
 import { Monogram } from "@/shared/graphics/Graphics";
 import ThemeToggle from "@/shared/ThemeToggle";
 import { PROFILE } from "@/data/site";
 export default function Header5() {
+    // The research page is academic, so it swaps the client booking button for a plain email link.
+    const onResearch = useLocation().pathname.startsWith("/research");
     return (
         <>
             <header>
@@ -27,8 +29,8 @@ export default function Header5() {
                             </div>
                             <div className="col-xl-2 col-6">
                                 <div className="at-header-right gap-3 d-flex justify-content-end align-items-center">
-                                    <a className="aa-header-book d-none d-md-inline-flex" href={PROFILE.booking} target="_blank" rel="noopener">
-                                        <span className="dot" /> Book a call
+                                    <a className="aa-header-book d-none d-md-inline-flex" href={onResearch ? `mailto:${PROFILE.email}` : PROFILE.booking} target={onResearch ? undefined : "_blank"} rel="noopener">
+                                        {onResearch ? "Email me" : <><span className="dot" /> Book a call</>}
                                     </a>
                                     <ThemeToggle />
 

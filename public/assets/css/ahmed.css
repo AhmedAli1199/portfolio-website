@@ -236,3 +236,9 @@
 .aa-header-book:hover { transform: translateY(-2px); box-shadow: 0 8px 20px var(--aa-accent-soft); }
 .aa-header-book .dot, .aa-footer-book .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,.25); }
 .aa-footer-book { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 600; color: var(--aa-accent); }
+
+/* Six menu items on one line */
+@media (min-width: 1200px) {
+  header .at-main-menu > nav > ul { flex-wrap: nowrap; white-space: nowrap; }
+  header .at-main-menu > nav > ul > li > a { padding-inline: 14px; }
+}

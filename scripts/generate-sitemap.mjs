@@ -25,6 +25,7 @@ const today = new Date().toISOString().slice(0, 10);
 const urls = [
   { loc: "/", priority: "1.0" },
   { loc: "/work", priority: "0.9" },
+  { loc: "/research", priority: "0.9" },
   { loc: "/blog", priority: "0.8" },
   { loc: "/contact", priority: "0.7" },
   ...projectSlugs.map((s) => ({ loc: `/work/${s}`, priority: "0.8" })),

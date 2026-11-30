@@ -7,6 +7,7 @@ const MENU_LINKS: Item[] = [
   { to: "/", label: "Home" },
   { to: "/work", label: "Case Studies" },
   { to: "/#experience", label: "Experience" },
+  { to: "/research", label: "Research" },
   { to: "/blog", label: "Blog" },
   { to: "/contact", label: "Contact" },
 ];

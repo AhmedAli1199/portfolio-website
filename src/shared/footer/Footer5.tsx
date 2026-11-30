@@ -1,9 +1,10 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { PROFILE } from "@/data/site";
 
 const LINKS_1 = [
   { label: "Home", href: "/" },
   { label: "Case Studies", href: "/work" },
+  { label: "Research", href: "/research" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
@@ -17,7 +18,13 @@ const LINKS_2 = [
 
 const TAGS = ["[ AI voice agents ]", "[ n8n & Make.com ]", "[ CRM automation ]", "[ Data pipelines ]", "[ Remote worldwide ]"];
 
+const RESEARCH_TAGS = ["[ LLM agents ]", "[ Reinforcement learning ]", "[ Sequential decisions ]", "[ NLP ]"];
+
 export default function Footer5() {
+  // The research page keeps client-facing links and booking out of the footer.
+  const onResearch = useLocation().pathname.startsWith("/research");
+  const links2 = onResearch ? LINKS_2.slice(0, 2) : LINKS_2;
+  const tags = onResearch ? RESEARCH_TAGS : TAGS;
   return (
     <footer className="container-2200">
       <div className="at-footer-area mp-footer-style pt-120 pb-20 bg-neutral-0 rounded-5 mx-lg-3 mx-2 p-relative fix">
@@ -34,18 +41,24 @@ export default function Footer5() {
               </div>
             </div>
             <div className="col-xxl-4 col-md-6">
-              <p className="h4 mb-0 fw-medium text-decoration-underline" style={{ wordBreak: "break-all" }}>
+              <p className="h4 mb-0 fw-medium text-decoration-underline" style={{ fontSize: "clamp(20px, 2vw, 36px)", overflowWrap: "anywhere" }}>
                 <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
               </p>
-              <a className="aa-footer-book" href={PROFILE.booking} target="_blank" rel="noopener">
-                <span className="dot" /> Book a free 30-min call →
-              </a>
+              {onResearch ? null : (
+                <a className="aa-footer-book" href={PROFILE.booking} target="_blank" rel="noopener">
+                  <span className="dot" /> Book a free 30-min call →
+                </a>
+              )}
             </div>
             <div className="col-xxl-3 col-lg-5 col-md-6">
               <p className="fz-font-lg fw-500 neutral-900 mb-0">
                 {PROFILE.location}
-                <br />
-                <span className="neutral-500">Working with clients worldwide</span>
+                {onResearch ? null : (
+                  <>
+                    <br />
+                    <span className="neutral-500">Working with clients worldwide</span>
+                  </>
+                )}
               </p>
             </div>
             <div className="col-xxl-4 col-lg-6 col-md-6 ms-auto">
@@ -63,7 +76,7 @@ export default function Footer5() {
                 </nav>
                 <div className="alt-footer-link-item col-6">
                   <ul>
-                    {LINKS_2.map((item) => (
+                    {links2.map((item) => (
                       <li key={item.label} className="mb-15">
                         <a href={item.href} target="_blank" rel="noopener" className="neutral-dark-900 invert-1">
                           {item.label}
@@ -95,7 +108,7 @@ export default function Footer5() {
               </div>
               <div className="col-12">
                 <div className="bg-neutral-50 rounded-3 d-flex flex-wrap align-items-center justify-content-lg-between justify-content-center pt-10 pb-10 gap-md-4 gap-2 pl-30 pr-30">
-                  {TAGS.map((tag) => (
+                  {tags.map((tag) => (
                     <p key={tag} className="neutral-900 mb-0">
                       {tag}
                     </p>

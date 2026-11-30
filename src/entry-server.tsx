@@ -8,6 +8,7 @@ import { POSTS } from "@/content/blog";
 export const routes = [
   "/",
   "/work",
+  "/research",
   "/blog",
   "/contact",
   ...PROJECTS.map((p) => `/work/${p.slug}`),

@@ -12,13 +12,8 @@ export default function RevealText({ children }: { children: ReactNode }) {
 
     tokens.forEach((token) => {
       if (/^\s+$/.test(token)) {
-        for (let s = 0; s < token.length; s++) {
-          out.push(
-            <span key={`${keyPrefix}-${keyStart.current++}`} className="split-char" style={{ display: "inline-block" }}>
-              {"\u00A0"}
-            </span>,
-          );
-        }
+        // A plain space collapses at a line break, so wrapped lines don't start indented.
+        out.push(" ");
       } else {
         out.push(
           <span
